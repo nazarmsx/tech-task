@@ -25,9 +25,9 @@ The CI pipeline deploys the stack on PR open and each subsequent push (idempoten
 
 ## How would you handle databases and stateful dependencies?
 
-**Default (Option A):** Preview tasks point at the existing staging DB with read-only credentials from Secrets Manager. Zero extra infrastructure, works for ~80% of PRs (UI checks, API contract testing).
+**Default (Option A):** Preview tasks point at the existing staging DB with read-only credentials from Secrets Manager.
 
-**Opt-in (Option B):** For PRs that need write access, a `preview-db: isolated` label triggers the stack to conditionally include an Aurora Serverless v2 cluster, seeded from a sanitised staging snapshot via a Lambda-backed custom resource. Slower (~5 min) and more expensive - kept opt-in deliberately.
+**Opt-in (Option B):** For PRs that need write access, a `preview-db: isolated` label triggers the stack to conditionally include an Aurora Serverless v2 cluster, seeded from a sanitised staging snapshot via a Lambda-backed custom resource. Slower (~5 min) and more expensive.
 
 **Other state:**
 - Redis: shared ElastiCache cluster with key-prefix isolation per PR number enforced via an environment variable
