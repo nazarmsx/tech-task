@@ -1,0 +1,26 @@
+﻿{
+  "name": "s3-bucket-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Audit S3 buckets: last activity, CloudFront linkage, tags; optional tag application",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "audit": "node dist/index.js audit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudfront": "^3.700.0",
+    "@aws-sdk/client-s3": "^3.700.0",
+    "commander": "^12.1.0",
+    "p-limit": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

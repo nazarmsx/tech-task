@@ -1,0 +1,8 @@
+﻿node_modules/
+dist/
+*.csv
+s3-audit-report.json
+s3-audit-report.csv
+report.json
+.env
+.env.*
